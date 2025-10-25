@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZAIN HACKER DATABASE </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: black;
+      color: #00ff6a;
+      font-family: 'Courier New', monospace;
+    }
+    #fakeTerminal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      color: #00ff6a55;
+      font-size: 14px;
+      padding: 10px;
+      white-space: pre;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+    .terminal-box {
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid #00ff6a;
+      box-shadow: 0 0 15px #00ff6a55;
+    }
+    input, button {
+      background: black !important;
+      border: 1px solid #00ff6a !important;
+      color: #00ff6a !important;
+    }
+    input::placeholder {
+      color: #00ff6a88;
+    }
+    .whatsapp-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: 1px solid #25D366;
+      color: #25D366;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .whatsapp-btn:hover {
+      background: #25D366;
+      color: black;
+    }
+    #loadingArea p {
+      font-family: 'Courier New', monospace;
+      white-space: pre;
+      text-align: left;
+    }
+    .animated-text {
+        animation: color-cycle 4s infinite linear;
+    }
+    @keyframes color-cycle {
+        0%   { color: #00ff6a; text-shadow: 0 0 5px #00ff6a; }
+        25%  { color: #ff00ff; text-shadow: 0 0 5px #ff00ff; }
+        50%  { color: #00ffff; text-shadow: 0 0 5px #00ffff; }
+        75%  { color: #ffff00; text-shadow: 0 0 5px #ffff00; }
+        100% { color: #00ff6a; text-shadow: 0 0 5px #00ff6a; }
+    }
+    .animated-border {
+        animation: border-color-cycle 4s infinite linear;
+    }
+    @keyframes border-color-cycle {
+        0%   { border-color: #00ff6a; box-shadow: 0 0 5px #00ff6a; }
+        25%  { border-color: #ff00ff; box-shadow: 0 0 5px #ff00ff; }
+        50%  { border-color: #00ffff; box-shadow: 0 0 5px #00ffff; }
+        75%  { border-color: #ffff00; box-shadow: 0 0 5px #ffff00; }
+        100% { border-color: #00ff6a; box-shadow: 0 0 5px #00ff6a; }
+    }
+    #resultArea {
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+  <div id="fakeTerminal"></div>
+
+  <div class="w-full max-w-3xl terminal-box rounded-2xl p-8 relative">
+    <h1 class="text-2xl md:text-3xl text-center font-bold mb-6 animated-text">ZAIN HACKER DATABASE 🌐</h1>
+
+    <div class="flex flex-col gap-4 mb-4">
+      <input id="phoneInput" type="text" placeholder=""
+        class="w-full px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 animated-border">
+      <button id="searchBtn"
+        class="w-full px-5 py-3 rounded-lg hover:bg-green-600 hover:text-black transition animated-border">
+        🔍 SEARCH
+      </button>
+    </div>
+
+    <p id="phoneError" class="text-red-400 font-semibold mb-4 hidden text-center">⚠️ نمبر درج کریں!</p>
+    
+    <div id="loadingArea" class="hidden mt-6 text-left text-green-400 text-sm">
+      <p id="terminalLoading"></p>
+    </div>
+
+    <div id="resultArea" class="space-y-4 mt-6"></div>
+
+    <div class="text-center mt-8">
+      <a href="https://wa.me/923093163284" target="_blank" class="whatsapp-btn">
+        🟢 𝐂ᴏɴᴛᴇᴄᴛ 𝐎ᴡɴᴇʀ ☠️
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // --- YAHAN SE SCRIPT START HOTI HAI ---
+
+    const terminalBg = document.getElementById('fakeTerminal');
+    const fakeCommands = [ '> Initializing...', '> Connecting to server...', '> Accessing Database...', '> Bypassing firewall...', '> Gathering SIM data...', '> Trace hidden node...', '> Root access granted ✓' ];
+    function loopTerminalCommands() {
+      const cmd = fakeCommands[Math.floor(Math.random() * fakeCommands.length)];
+      terminalBg.innerText += cmd + '\n';
+      terminalBg.scrollTop = terminalBg.scrollHeight;
+      if (terminalBg.innerText.split('\n').length > 30) {
+        terminalBg.innerText = terminalBg.innerText.split('\n').slice(-30).join('\n');
+      }
+    }
+    setInterval(loopTerminalCommands, 300);
+
+    const terminalLoading = document.getElementById('terminalLoading');
+    function terminalStyleLoading() {
+      terminalLoading.innerText = '';
+      let steps = [ '> ACCESSING DATABASE...', '> CONNECTING █▒▒▒▒▒▒▒▒▒ 10%', '> CONNECTING ████▒▒▒▒▒▒ 40%', '> CONNECTING ███████▒▒▒ 70%', '> CONNECTING ██████████ 100%', '> DATA FETCHING... COMPLETE ✓' ];
+      let i = 0;
+      let interval = setInterval(() => {
+        if(i < steps.length) {
+          terminalLoading.innerText += steps[i] + '\n';
+          i++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 700);
+    }
+
+    function copyDetails(btn) {
+      const text = btn.parentElement.innerText;
+      navigator.clipboard.writeText(text);
+      btn.innerText = "✅ Copied!";
+      setTimeout(() => btn.innerText = "📋 Copy", 2000);
+    }
+
+    const searchBtn = document.getElementById("searchBtn");
+    const phoneInput = document.getElementById("phoneInput");
+    const phoneError = document.getElementById("phoneError");
+    const loadingArea = document.getElementById("loadingArea");
+    const resultArea = document.getElementById("resultArea");
+
+    // --- NAYA FUNCTION: RESULTS KO CARD MEIN DIKHANE KE LIYE ---
+    function displayResults(records) {
+        resultArea.innerHTML = ""; // Purane results saaf karein
+        records.forEach(record => {
+            const card = document.createElement("div");
+            card.className = "p-4 border border-green-500 rounded-lg";
+            card.innerHTML = `
+              <p><strong>👤 Name:</strong> ${record.Name || record.name || "N/A"}</p>
+              <p><strong>📱 Mobile:</strong> ${record.Mobile || record.mobile || record.number || "N/A"}</p>
+              <p><strong>🌍 Country:</strong> ${record.Country || record.country || "N/A"}</p>
+              <p><strong>🆔 CNIC:</strong> ${record.CNIC || record.cnic || "N/A"}</p>
+              <p><strong>🏠 Address:</strong> ${record.Address || record.address || "N/A"}</p>
+              <button onclick="copyDetails(this)" class="mt-2 px-4 py-1 border border-green-500 rounded hover:bg-green-600 hover:text-black transition">📋 Copy</button>
+            `;
+            resultArea.appendChild(card);
+        });
+    }
+
+    // --- SEARCH LOGIC KO UPDATE KIYA GAYA HAI ---
+    searchBtn.addEventListener("click", async () => {
+        const phone = phoneInput.value.trim();
+        if (!phone) {
+            phoneError.classList.remove("hidden");
+            return;
+        }
+        phoneError.classList.add("hidden");
+        resultArea.innerHTML = "";
+        loadingArea.classList.remove("hidden");
+        terminalStyleLoading();
+
+        let dataFound = false;
+
+        if (phone.startsWith("03")) { // Pakistani Numbers ke liye
+            const pakApiEndpoints = [
+                `https://legendxdata.site/Api/simdata.php?phone=92${phone.slice(1)}`,
+                `https://sim.f-a-k.workers.dev/?q=${phone}` // --- YEH AAPKI NEW API KEY HAI ---
+            ];
+
+            for (const apiUrl of pakApiEndpoints) {
+                if (dataFound) break; // Agar data mil chuka hai to loop rok dein
+
+                try {
+                    const proxyURL = `https://api.allorigins.win/get?url=${encodeURIComponent(apiUrl)}`;
+                    const response = await fetch(proxyURL);
+                    if (!response.ok) continue; // Agar fetch fail ho to agli API try karein
+
+                    const proxyData = await response.json();
+                    if (typeof proxyData.contents !== 'string' || !proxyData.contents) continue;
+                    
+                    const rawData = JSON.parse(proxyData.contents);
+                    
+                    let records = [];
+                    if (rawData.records && Array.isArray(rawData.records)) {
+                        records = rawData.records;
+                    } else if (rawData.data && Array.isArray(rawData.data)) {
+                        records = rawData.data;
+                    } else if (Array.isArray(rawData)) {
+                        records = rawData;
+                    }
+
+                    if (records.length > 0) {
+                        displayResults(records);
+                        dataFound = true;
+                    }
+                } catch (error) {
+                    console.error(`API Error: ${apiUrl}`, error);
+                    continue; // Error ki soorat mein agli API try karein
+                }
+            }
+
+        } else if (phone.startsWith("7") || phone.startsWith("9")) { // Indian Numbers ke liye
+            const apiURL = `https://legendxdata.site/ind.php?number=${phone}`;
+            try {
+                const proxyURL = `https://api.allorigins.win/get?url=${encodeURIComponent(apiURL)}`;
+                const response = await fetch(proxyURL);
+                const proxyData = await response.json();
+                const data = JSON.parse(proxyData.contents);
+
+                if (data.records && data.records.length > 0) {
+                    displayResults(data.records);
+                    dataFound = true;
+                }
+            } catch (error) {
+                console.error("Indian API Error:", error);
+            }
+
+        } else {
+            resultArea.innerHTML = `<p class="text-yellow-400 font-semibold text-center">⚠️ نمبر کا فارمیٹ درست نہیں۔</p>`;
+        }
+
+        loadingArea.classList.add("hidden");
+
+        if (!dataFound && (phone.startsWith("03") || phone.startsWith("7") || phone.startsWith("9"))) {
+            resultArea.innerHTML = `<p class="text-red-400 font-semibold text-center">❌ کوئی ریکارڈ نہیں ملا۔</p>`;
+        }
+    });
+
+  </script>
+</body>
+</html>
